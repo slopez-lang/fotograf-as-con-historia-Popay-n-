@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popayán | Fotografías con historia</title>
+
+  <style>
+    /* === Fondo de toda la página === */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: url('popayán.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    /* Oscurecer para contraste */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+
+    /* === Encabezado === */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+      color: #ffffff;
+    }
+    header p {
+      font-size: 1.5rem;
+      font-style: italic;
+      color: #ffffff;
+    }
+
+    /* === Productos en GRID === */
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .producto {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .descripcion {
+      font-size: 0.9rem;
+      color: #ddd;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .btn-historia {
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn-historia:hover {
+      background-color: #1a252f;
+    }
+
+    /* === Footer === */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* === Modal === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-contenido {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 800px; /* MÁS ANCHO */
+    width: 90%;
+    max-height: 90vh; /* Límite de altura */
+    overflow-y: auto; /* Permite scroll si hay mucho contenido */
+    text-align: center;
+    animation: aparecer 0.3s ease-in-out;
+    color: #000;
+  }
+  .modal-contenido img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 1rem 0;
+  }
+    .modal h2 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+    .modal p {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .cerrar {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .cerrar:hover {
+      background: #1a252f;
+    }
+    @keyframes aparecer {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Ajuste responsivo */
+    @media (max-width: 900px) {
+      .productos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .productos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Popayán</h1>
+    <p>Fotografías con historia</p>
+  </header>
+
+  <main>
+    <section class="productos">
+
+      <!-- Tus productos (NO CAMBIAN) -->
+      <article class="producto">
+        <img src="Captura de pantalla 2025-09-14 003156.png" alt="Plaza central de Popayán">
+        <h2>EL PARQUE CALDAS POPAYÁN</h2>
+        <p class="descripcion">Lugar icónico del centro histórico de Popayán, rodeado de arquitectura colonial.</p>
+        <button class="btn-historia" onclick="mostrarModal('El Parque Caldas')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="el morro de tulcan.jpg" alt="El Morro del Tulcán">
+        <h2>EL MORRO DEL TÚLCAN</h2>
+        <p class="descripcion">Pirámide precolombina considerada el sitio arqueológico más importante de Popayán.</p>
+        <button class="btn-historia" onclick="mostrarModal('El Morro del Tulcán')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="Puente del Humilladero.jpg" alt="Puente del Humilladero">
+        <h2>PUENTE DEL HUMILLADERO</h2>
+        <p class="descripcion">Construido en el siglo XIX, une el centro con el norte de la ciudad.</p>
+        <button class="btn-historia" onclick="mostrarModal('Puente del Humilladero')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="teatro guillermo leon valencia.jpg" alt="Teatro Guillermo León Valencia">
+        <h2>TEATRO GUILLERMO LEÓN VALENCIA</h2>
+        <p class="descripcion">Importante escenario cultural de Popayán, sede de eventos y conciertos.</p>
+        <button class="btn-historia" onclick="mostrarModal('Teatro Guillermo León Valencia')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="torre del reloj.png" alt="torre del reloj">
+        <h2>TORRE DEL RELOJ</h2>
+        <p class="descripcion">Símbolo distintivo de Popayán, su arquitectura colonial y su reloj histórico marcan el paso del tiempo en la ciudad.</p>
+        <button class="btn-historia" onclick="mostrarModal('TORRE DEL RELOJ')">HISTORIA</button>
+      </article>
+
+    <article class="producto">
+        <img src="rincon payanes.jpg" alt="rincon payanes">
+        <h2>PUEBLITO PATOJO</h2>
+        <p class="descripcion">Espacio que recrea la tradición colonial, ideal para sumergirse en la cultura y costumbres payanesas.</p>
+        <button class="btn-historia" onclick="mostrarModal('PUEBLITO PATOJO')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="iglesia San Francisco.webp" alt="iglesia san Francisco">
+        <h2>IGLESIA SAN FRANCISCO</h2>
+        <p class="descripcion">Considerada una de las joyas barrocas más importantes del suroccidente colombiano, con una impresionante fachada tallada.</p>
+        <button class="btn-historia" onclick="mostrarModal('IGLESIA SAN FRANCISCO')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="museo casa mosquera.webp" alt="museo casa mosquera">
+        <h2>MUSEO CASA MOSQUERA</h2>
+        <p class="descripcion">Antigua residencia del expresidente Tomás Cipriano de Mosquera, hoy convertida en museo que conserva piezas históricas.</p>
+        <button class="btn-historia" onclick="mostrarModal('MUSEO CASA MOSQUERA')">HISTORIA</button>
+      </article>
+
+      <article class="producto">
+        <img src="santuario belén.jpg" alt="santuario belén">
+        <h2>SANTUARIO DE BELÉN</h2>
+        <p class="descripcion">Templo ubicado en lo alto de la ciudad, con vistas panorámicas y tradición religiosa que atrae a locales y visitantes.</p>
+        <button class="btn-historia" onclick="mostrarModal('SANTUARIO DE BELÉN')">HISTORIA</button>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Popayán - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Modal -->
+<div class="modal" id="modal" style="display: none;">
+  <div class="modal-contenido">
+    <h2 id="tituloModal"></h2>
+    <p id="descripcionModal"></p>
+    <button class="cerrar" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+  </style>
+
+<script>
+  function mostrarModal(lugar) {
+    document.getElementById("tituloModal").textContent = `Historia de: ${lugar}`;
+
+    if (lugar === "El Parque Caldas") {
+      document.getElementById("descripcionModal").innerHTML = `
+        <img src="Inicios Parque Caldas.jpg" alt="Parque Caldas">
+        <p><strong>El Parque Caldas de Popayán</strong> fue creado alrededor de 1537, sirviendo inicialmente como plaza de mercado y centro de la vida cívica, religiosa y de poder. 
+        Su nombre y el monumento en honor al Sabio Caldas fueron instalados en 1910. A lo largo de los siglos ha sido testigo de eventos históricos y es considerado el corazón del Centro Histórico.</p>
+
+        <h3>Origen y evolución temprana</h3>
+        <p><strong>Fundación y primeros usos:</strong> El parque se creó junto con la ciudad, en 1537, y fue usado como mercado y centro de la vida social y religiosa.</p>
+
+        <h3>Eventos históricos</h3>
+        <p>En la plaza se instaló un cepo donde fueron decapitados patriotas durante el periodo de independencia y el régimen de Pablo Morillo, como Jorge Robledo y Álvaro de Oyón.</p>
+
+        <h3>Transformaciones</h3>
+        <p>El cepo fue reemplazado en 1766 por un chorro de agua y en 1805 se instaló una pila de cantería.</p>
+
+        <h3>El monumento del Sabio Caldas</h3>
+        <p>En 1910 se colocó la estatua de Francisco José de Caldas, obra del escultor francés Raoul Verlet, junto con los árboles que aún rodean el parque.</p>
+
+        <h3>El parque como epicentro de la ciudad</h3>
+        <ul>
+          <li><strong>Ubicación central:</strong> Está en el corazón del Centro Histórico, rodeado de edificios como la Alcaldía, la Gobernación y la Catedral.</li>
+          <li><strong>Reconocimiento:</strong> En 1959 el parque y el centro histórico fueron declarados Monumento Nacional de Colombia.</li>
+          <li><strong>Identidad cultural:</strong> Hoy en día es punto de encuentro para los payaneses y símbolo del alma de la ciudad blanca.</li>
+        </ul>
+      `;
+        }
+
+    if (lugar === "El Morro del Tulcán") {
+      document.getElementById("descripcionModal").innerHTML = `
+        <img src="inicios morro del tulcán.jpg" alt="El Morro del Tulcán">
+        <p><strong>El Morro de Tulcán</strong> es una pirámide prehispánica en Popayán, construida entre el 800 y el siglo XIII d.C. 
+        Funcionaba como centro ceremonial y posiblemente como mirador.</p>
+
+        <h3>Periodo Precolombino</h3>
+        <p>Construida por una civilización indígena no atribuida a los Pubenenses.</p>
+
+        <h3>Función</h3>
+        <p>Servía como centro de adoración y punto de observación visible desde el valle.</p>
+
+        <h3>Descubrimiento</h3>
+        <p>En 1957 un derrumbe reveló la estructura, antes considerada una loma natural.</p>
+
+        <h3>Hallazgos Arqueológicos</h3>
+        <ul>
+          <li><strong>Excavaciones:</strong> Lideradas por el arqueólogo Julio César Cubillos, se hallaron caminos de piedra, escalones y tumbas.</li>
+          <li><strong>Evidencia Cerámica:</strong> Se encontraron restos de cerámica y objetos que indican una cultura avanzada.</li>
+          <li><strong>Entorno:</strong> Existía un lago (natural o artificial) que realzaba su importancia ceremonial.</li>
+        </ul>
+
+        <h3>Importancia Actual</h3>
+        <ul>
+          <li><strong>Patrimonio Cultural:</strong> Lugar sagrado para el pueblo Misak y patrimonio histórico de Popayán.</li>
+          <li><strong>Identidad Local:</strong> Símbolo de la identidad histórica y religiosa de la ciudad.</li>
+          <li><strong>Controversia:</strong> La presencia de símbolos religiosos en su cima ha generado debates entre preservación indígena y uso público.</li>
+        </ul>
+      `;
+    }
+    if (lugar === "Puente del Humilladero") {
+      document.getElementById("descripcionModal").innerHTML = `
+        <img src="puente_del_humilladero_popayan.jpg" alt="Puente del Humilladero">
+        <p><strong>El Puente del Humilladero</strong> recibe su nombre por la empinada cuesta que existía para entrar a la ciudad, obligando a la gente a bajar la cabeza al subir. 
+        Fue inaugurado en 1873 y es hoy uno de los principales monumentos históricos de Popayán.</p>
+
+        <h3>Origen del nombre</h3>
+        <p><strong>La cuesta del humilladero:</strong> Antes de su construcción, el acceso desde el barrio El Callejón presentaba una pendiente tan pronunciada que las personas debían inclinar la cabeza, de allí su nombre.</p>
+
+        <h3>El puente como solución</h3>
+        <p>La construcción del puente en 1873 eliminó el problema, pero se conservó el nombre como recuerdo de la antigua cuesta.</p>
+
+        <h3>Construcción y diseño</h3>
+        <ul>
+          <li><strong>Diseñador:</strong> Fray Serafín Barbetti, fraile italiano.</li>
+          <li><strong>Estructura:</strong> Consta de 12 arcos de medio punto, con los centrales más anchos, hecho en ladrillo y calicanto.</li>
+          <li><strong>Fecha:</strong> Inaugurado en julio de 1873.</li>
+        </ul>
+
+        <h3>Importancia actual</h3>
+        <ul>
+          <li><strong>Monumento histórico y cultural:</strong> Es uno de los puntos clave para el fomento de la cultura en Popayán.</li>
+          <li><strong>Lugar de encuentro:</strong> Espacio para eventos artísticos como música, teatro y danza.</li>
+          <li><strong>Atractivo turístico:</strong> Sitio popular para visitantes y turistas por su arquitectura y vistas de la ciudad.</li>
+        </ul>
+      `;
+    }
+    else if (lugar === "Teatro Guillermo León Valencia") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="Teatro_Municipal_Guillermo_Valencia,_Popayán.jpg" alt="Teatro Guillermo Valencia">
+    
+    <h3>Historia General</h3>
+    <p>El Teatro Guillermo Valencia de Popayán, icono cultural y patrimonio de la nación, se inauguró el 22 de diciembre de 1927, aunque sus trabajos comenzaron en 1892. 
+    Su construcción se vio interrumpida por la Guerra de los Mil Días y se reanudó en 1915 para concluir una década después. 
+    El teatro honra al poeta y político Guillermo Valencia y ha sido restaurado después de un terremoto en 1983, siendo uno de los recintos más emblemáticos de Colombia.</p>
+
+    <h3>Cronología del Teatro Guillermo Valencia</h3>
+    <ul>
+      <li><b>1892:</b> Se pone la primera piedra e inician las obras de construcción.</li>
+      <li><b>1899-1903:</b> La Guerra de los Mil Días paraliza los trabajos, y la cesión de derechos al municipio marca un punto de inflexión en la continuación del proyecto.</li>
+      <li><b>1915:</b> Se reanuda la construcción bajo la dirección del ingeniero José María Obando.</li>
+      <li><b>22 de diciembre de 1927:</b> Se inaugura el teatro con la representación de "El Trovador de Verdi".</li>
+      <li><b>1983:</b> Un terremoto amenaza con destruir el teatro, pero la colaboración ciudadana y los esfuerzos de restauración logran salvarlo.</li>
+      <li><b>1992-1998:</b> Se lleva a cabo la restauración del teatro, liderada por el ingeniero Fernando Ortiz Casas.</li>
+    </ul>
+
+    <h3>Características y Legado</h3>
+    <ul>
+      <li><b>Estilo:</b> Ejemplo de arquitectura clásica y lujosa del estilo Republicano, con decorados y recubrimientos de latón repujado traídos de Bélgica.</li>
+      <li><b>Homenaje:</b> Su nombre es un tributo al poeta payanés Guillermo Valencia, figura clave del modernismo colombiano.</li>
+      <li><b>Acústica y vista:</b> Cuenta con excelente acústica y vista privilegiada desde palcos, balcones y platea.</li>
+      <li><b>Capacidad:</b> La sala principal puede albergar entre 780 y 800 personas.</li>
+      <li><b>Función:</b> Es un centro cultural vital para Popayán, que acoge espectáculos artísticos, conciertos y eventos, y sigue siendo un símbolo de historia y cultura en la región.</li>
+    </ul>
+  `;
+}
+else if (lugar === "TORRE DEL RELOJ") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="inicios torre del reloj.jpg" alt="Torre del Reloj">
+
+    <h3>Historia General</h3>
+    <p>La Torre del Reloj de Popayán fue construida entre 1673 y 1682, y es apodada 
+    "<b>la nariz de Popayán</b>" por el poeta Guillermo Valencia. En 1737, se le instaló 
+    un reloj inglés de un solo puntero, donado por los sacerdotes de la ciudad. 
+    Este monumento histórico ha sido testigo de la historia de Popayán y sufrió reparaciones 
+    significativas tras el terremoto de 1983, que agrietó su estructura, pero fue restaurada 
+    para preservar su legado.</p>
+
+    <h3>Construcción y Características</h3>
+    <ul>
+      <li><b>Período:</b> Construida entre 1673 y 1682, utilizando 96,000 ladrillos.</li>
+      <li><b>Ubicación:</b> Se encuentra en la esquina suroccidental del Parque Caldas, junto a la Catedral de Nuestra Señora de la Asunción y la Casa Arzobispal.</li>
+      <li><b>Apodo:</b> Llamada "la nariz de Popayán" por el poeta Guillermo Valencia, nombre que aún se mantiene.</li>
+    </ul>
+
+    <h3>El Reloj y las Leyendas</h3>
+    <ul>
+      <li><b>Donación:</b> En 1737, los sacerdotes de la ciudad donaron un reloj de bronce de fabricación inglesa.</li>
+      <li><b>Un solo puntero:</b> El reloj tenía solo un puntero, lo que dio lugar a leyendas sobre el paso del tiempo en Popayán.</li>
+      <li><b>Pesas para la independencia:</b> Según la tradición, el general Antonio Nariño se llevó las pesas del reloj para fabricar balas durante la independencia, lo que afectó su precisión.</li>
+    </ul>
+
+    <h3>Resiliencia y Símbolo</h3>
+    <ul>
+      <li><b>Terremoto de 1983:</b> La torre sufrió daños, pero fue reparada, demostrando la fortaleza de la ciudad.</li>
+      <li><b>Patrimonio:</b> Es un símbolo icónico del patrimonio arquitectónico de Popayán y un punto de referencia de la "Ciudad Blanca".</li>
+    </ul>
+  `;
+}
+else if (lugar === "PUEBLITO PATOJO") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="pueblito patojo.jpg" alt="Pueblito Patojo">
+
+    <h3>Historia General</h3>
+    <p>El Pueblito Patojo, también conocido como Rincón Payanés, es una réplica en miniatura de la 
+    ciudad de Popayán, diseñada para revivir la historia y cultura de la "Ciudad Blanca". 
+    Es un espacio tranquilo que invita a la contemplación, la degustación de la gastronomía típica 
+    y la compra de artesanías, ofreciendo una experiencia inmersiva de las tradiciones payanesas.</p>
+
+    <h3>Características y Propósito</h3>
+    <ul>
+      <li><b>Réplica en miniatura:</b> Presenta versiones a escala de los edificios y monumentos 
+      más emblemáticos de Popayán.</li>
+      <li><b>Patrimonio cultural:</b> Permite a los visitantes conectar con la historia, 
+      arquitectura y costumbres de la región.</li>
+      <li><b>Experiencia gastronómica:</b> Ofrece la posibilidad de degustar platos típicos como 
+      empanadas de pipián, tamales de pipián y el tradicional champús.</li>
+      <li><b>Espacio de artesanía:</b> Brinda la oportunidad de adquirir productos elaborados 
+      por artesanos locales, apoyando la economía creativa.</li>
+    </ul>
+
+    <h3>Aspectos Arquitectónicos y Culturales</h3>
+    <ul>
+      <li><b>Réplicas emblemáticas:</b> Incluye reproducciones del Puente del Humilladero, 
+      la Torre del Reloj y la Capilla de La Ermita, la iglesia más antigua de Popayán.</li>
+      <li><b>Entorno pintoresco:</b> Sus calles adoquinadas y la pila central recrean el ambiente 
+      de un pueblo colonial.</li>
+      <li><b>Historia y memoria:</b> Busca preservar el legado histórico y cultural de la ciudad, 
+      honrando a las figuras que marcaron su pasado.</li>
+    </ul>
+
+    <h3>Contexto Histórico y Desarrollo</h3>
+    <ul>
+      <li><b>Inauguración:</b> Fue inaugurado el 30 de diciembre de 1994 por el alcalde Luis 
+      Fernando Velasco Chaves, como un espacio para la historia y la comunidad.</li>
+      <li><b>Mejoras y conservación:</b> Se han realizado proyectos de mantenimiento e inversión 
+      en su infraestructura y fachadas, como los ejecutados en septiembre de 2025.</li>
+    </ul>
+
+    <h3>Actividades para el Visitante</h3>
+    <ul>
+      <li><b>Paseo y contemplación:</b> Los visitantes pueden recorrer sus calles y observar 
+      las réplicas arquitectónicas.</li>
+      <li><b>Prueba de sabores:</b> Espacio ideal para disfrutar de la gastronomía payanesa.</li>
+      <li><b>Compra de artesanías:</b> Ofrece una variedad de productos hechos a mano por 
+      artesanos de la región.</li>
+    </ul>
+  `;
+}
+
+else if (lugar === "IGLESIA SAN FRANCISCO") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="iglesia san francisco.jpg" alt="Iglesia San Francisco">
+
+    <h3>Historia General</h3>
+    <p>La Iglesia de San Francisco en Popayán es un ícono del <b>barroco tardío neogranadino</b>. 
+    Su construcción finalizó en 1788, a cargo del arquitecto español Antonio García y posteriormente 
+    rematada por Roque Navarrete. Fundada originalmente en el siglo XVI, fue destruida por el terremoto 
+    de 1736 y la actual estructura corresponde a la reconstrucción iniciada en 1765.</p>
+
+    <h3>Orígenes y Reconstrucción</h3>
+    <ul>
+      <li><b>Siglo XVI:</b> Se construyó la primera iglesia franciscana, que colapsó con el terremoto de 1736.</li>
+      <li><b>Siglo XVIII:</b> La construcción de la iglesia actual comenzó en 1765 y finalizó hacia 1788.</li>
+    </ul>
+
+    <h3>Arquitectura y Características</h3>
+    <ul>
+      <li><b>Estilo:</b> Notable ejemplo de barroco tardío neogranadino.</li>
+      <li><b>Fachada:</b> Considerada una de las más monumentales de su época en la Nueva Granada, rematada en piedra.</li>
+      <li><b>Ábside:</b> Diseñado por el español Fray Antonio de San Pedro, con tres camarines.</li>
+      <li><b>Púlpito:</b> Construido en 1786, considerado el más bello de su estilo en Colombia.</li>
+      <li><b>Interior:</b> Alberga obras de gran valor artístico y religioso, incluyendo retablo mayor tallado en madera dorada.</li>
+    </ul>
+
+    <h3>Importancia Cultural y Patrimonio</h3>
+    <ul>
+      <li><b>Monumento Nacional:</b> Declarada Monumento Nacional de Colombia por Decreto 2248 en 1996.</li>
+      <li><b>Plazoleta:</b> La iglesia se complementa con la Plazoleta de San Francisco, centro cultural y social de la ciudad.</li>
+      <li><b>Momias de Frailes:</b> Conserva en su interior momias de frailes franciscanos, añadiendo un carácter místico al lugar.</li>
+    </ul>
+  `;
+}
+else if (lugar === "MUSEO CASA MOSQUERA") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="museo-casa-mosquera.jpg" alt="Museo Casa Mosquera">
+
+    <h3>Historia General</h3>
+    <p>El Museo Casa Mosquera de Popayán surgió tras la adquisición del inmueble histórico 
+    que perteneció a la familia del <b>General Tomás Cipriano de Mosquera</b> por parte de 
+    la Universidad del Cauca en 1951. La antigua casona colonial del siglo XVIII fue transformada 
+    en un centro de investigación, conservación y exhibición de objetos y obras de arte de las 
+    épocas colonial y republicana. Su propósito principal es honrar la vida y obra del célebre 
+    General y divulgar el patrimonio cultural de la familia.</p>
+
+    <h3>Orígenes y Estructura</h3>
+    <ul>
+      <li><b>Construcción:</b> La casona fue construida a mediados del siglo XVIII (alrededor de 1788) 
+      por José María Mosquera y Figueroa, padre de Tomás Cipriano de Mosquera.</li>
+      <li><b>Adquisición:</b> La Universidad del Cauca adquirió el inmueble y sus colecciones en 1951 
+      para preservar la historia de la familia y de la nación.</li>
+      <li><b>División:</b> El edificio se dividió en dos partes: la Casa Museo, dedicada a la familia Mosquera, 
+      y el Archivo Histórico.</li>
+      <li><b>Arquitectura:</b> Ejemplo típico de arquitectura colonial de Popayán, caracterizada por sus dos 
+      patios y el zaguán que los conecta.</li>
+    </ul>
+
+    <h3>Contenido y Colecciones</h3>
+    <ul>
+      <li><b>Objetos personales:</b> Mobiliario, vestuario y utensilios pertenecientes a la familia Mosquera, 
+      en su mayoría relacionados con el General.</li>
+      <li><b>Arte y documentos:</b> Obras de arte colonial y republicano, fotografías, instrumentos científicos, 
+      armas y documentos históricos.</li>
+      <li><b>Biblioteca:</b> Parte de la biblioteca de los descendientes y documentos históricos de la familia 
+      se encuentran resguardados en la casa.</li>
+    </ul>
+
+    <h3>Propósito y Legado</h3>
+    <ul>
+      <li><b>Homenaje al General:</b> El museo honra la memoria de Tomás Cipriano de Mosquera, 
+      uno de los personajes más importantes de la historia colombiana.</li>
+      <li><b>Divulgación cultural:</b> Actúa como centro de investigación y divulgación del patrimonio cultural 
+      del Cauca y de Colombia, especialmente de los siglos XVIII y XIX.</li>
+      <li><b>Sede académica:</b> Además de las exposiciones, es escenario de actividades académicas y lúdicas 
+      para la Universidad del Cauca.</li>
+    </ul>
+  `;
+}
+else if (lugar === "SANTUARIO DE BELÉN") {
+  document.getElementById("descripcionModal").innerHTML = `
+    <img src="santuario_belén_popayan.jpg" alt="Santuario de Belén">
+
+    <h3>Historia General</h3>
+    <p>El Santuario de Belén es uno de los lugares de culto más emblemáticos de Popayán. 
+    Fundado en <b>1681</b> sobre una colina por Juan Antonio de Velasco y su esposa, 
+    fue construido gracias a la devoción popular y a las fiestas en honor a Nuestra Señora 
+    de Belén. A lo largo de los siglos ha sufrido diversas transformaciones arquitectónicas, 
+    incluyendo su planta en forma de cruz griega y la incorporación de la imagen del Santo Ecce Homo. 
+    A pesar de los terremotos que lo han afectado, su actual fachada con torre espadaña, 
+    lograda en las décadas de 1960 y 1970, lo mantiene como un ícono religioso y cultural 
+    de la ciudad.</p>
+
+    <h3>Orígenes y Fundación (Siglo XVII)</h3>
+    <ul>
+      <li><b>Fundación:</b> El santuario fue construido en 1681 gracias a la iniciativa de 
+      Juan Antonio de Velasco, un esclavo liberado, y su esposa Gerónima.</li>
+      <li><b>Devoción:</b> La devoción popular se fortaleció con las celebraciones de la Fiesta 
+      de Nuestra Señora de Belén y las festividades navideñas.</li>
+      <li><b>El Santo Ecce Homo:</b> La imagen del Santo Ecce Homo, que perteneció a los Velasco, 
+      fue donada al santuario para su veneración en las procesiones de Semana Santa.</li>
+    </ul>
+
+    <h3>Transformaciones y Eventos Significativos (Siglos XVIII - XX)</h3>
+    <ul>
+      <li><b>Ampliación y planta de cruz griega:</b> En 1717 se amplió la capilla y adquirió su 
+      forma actual de cruz griega, gracias a don Francisco Beltrán de la Torre.</li>
+      <li><b>Terremotos y reconstrucciones:</b> El santuario fue severamente afectado por el 
+      terremoto de 1787, lo que motivó su reconstrucción.</li>
+      <li><b>Cambios en la fachada:</b> A inicios del siglo XX se añadieron torres cilíndricas, 
+      que luego fueron reemplazadas en los años 60 y 70 por la actual torre espadaña y la 
+      portada neocolonial.</li>
+      <li><b>Cruz de piedra:</b> La cruz esculpida por Miguel Aguilón en 1789 sufrió daños en el 
+      terremoto de 1983, evento que se asoció a la profecía de la destrucción de Popayán.</li>
+    </ul>
+
+    <h3>El Santuario Hoy</h3>
+    <ul>
+      <li><b>Icono y lugar de culto:</b> Sigue siendo un monumento emblemático de Popayán, 
+      con gran importancia en la devoción al Santo Ecce Homo y a Nuestra Señora de Belén.</li>
+      <li><b>Caminata y vista panorámica:</b> Se llega al santuario subiendo una vía de escaleras 
+      empedradas, adornadas con esculturas que representan las estaciones de la pasión de Cristo, 
+      ofreciendo una espectacular vista panorámica de la ciudad.</li>
+    </ul>
+  `;
+}
+
+    document.getElementById("modal").style.display = "flex";
+  }
+
+  // Cerrar modal
+  function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+</script>
+
+
+</body>
+</html>
